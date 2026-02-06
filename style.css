@@ -1,0 +1,377 @@
+/* ========================================= */
+/* 1. VARIÁVEIS & CONFIGURAÇÕES GERAIS */
+/* ========================================= */
+:root {
+    --brand-color: #2E5B3F;
+    --brand-hover: #234532;
+    --brand-glow: rgba(46, 91, 63, 0.25);
+    --brand-soft: #A9C7B2;
+    --bg-black: #050505;
+    --bg-card: #0f0f0f;
+    --text-grey: rgba(255,255,255,0.78);
+    --font-title: 'Montserrat', sans-serif; 
+    --font-body: 'Open Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-black);
+    color: var(--text-grey);
+    overflow-x: hidden;
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-title);
+    font-weight: 800;
+    color: white;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+}
+
+.display-1 { font-weight: 800; font-size: 3.5rem; }
+@media (min-width: 992px) { .display-1 { font-size: 4.5rem; } }
+
+.text-brand { color: var(--brand-color) !important; }
+.bg-black { background-color: var(--bg-black) !important; }
+.bg-dark-grey { background-color: var(--bg-card) !important; }
+
+.text-secondary{ color: rgba(255,255,255,0.68) !important; }
+.small, small{ font-size: 0.95rem; }
+
+/* ========================================= */
+/* GRID BACKGROUND */
+/* ========================================= */
+.bg-grid {
+    background-color: var(--bg-black);
+    background-image: 
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 25px 25px;
+}
+
+/* ========================================= */
+/* 2. NAVBAR */
+/* ========================================= */
+.navbar {
+    transition: all .3s ease;
+    padding: 16px 0;
+    z-index: 999;
+}
+
+.navbar.scrolled {
+    background-color: rgba(5, 5, 5, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.uppercase-nav .nav-link {
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-size: .9rem;
+    color: rgba(255,255,255,0.75) !important;
+    transition: .2s ease;
+}
+
+.uppercase-nav .nav-link:hover,
+.uppercase-nav .nav-link.active {
+    color: #fff !important;
+}
+
+/* ========================================= */
+/* 3. BOTÕES */
+/* ========================================= */
+.btn-brand {
+    background: var(--brand-color);
+    color: #fff;
+    border: 1px solid var(--brand-color);
+    box-shadow: 0 0 16px var(--brand-glow);
+    transition: all .2s ease;
+}
+
+.btn-brand:hover {
+    background: var(--brand-hover);
+    border-color: var(--brand-hover);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.hover-brand:hover { color: var(--brand-color) !important; }
+
+/* ========================================= */
+/* 4. HERO */
+/* ========================================= */
+.hero-section {
+    min-height: 100vh;
+    padding-top: 120px;
+    position: relative;
+}
+
+.hero-bg-image {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.15);
+    z-index: 0;
+    transition: transform .2s ease-out;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 30%, rgba(0,0,0,0.35), rgba(0,0,0,0.85));
+    z-index: 1;
+}
+
+.text-outline-brand {
+    font-family: var(--font-title);
+    font-size: 1.05em;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: var(--brand-soft);
+    text-shadow: none;
+    -webkit-text-stroke: 0;
+    display: inline-block;
+    padding: 0.08em 0.22em;
+    border: 1px solid rgba(169,199,178,0.35);
+    background: rgba(46,91,63,0.10);
+}
+
+/* ========================================= */
+/* 5. SEÇÕES */
+/* ========================================= */
+.section-padding { padding: 90px 0; }
+
+.separator {
+    width: 60px;
+    height: 3px;
+    background: var(--brand-color);
+    box-shadow: 0 0 20px var(--brand-glow);
+}
+
+/* IMAGEM COM MOLDURA */
+.img-frame {
+    position: relative;
+    padding: 10px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.02);
+}
+
+.border-brand {
+    border-color: rgba(255,255,255,0.14) !important;
+    box-shadow: 0 0 28px rgba(0,0,0,0.35);
+}
+
+/* ========================================= */
+/* VIDEO (COMO FUNCIONA) */
+/* ========================================= */
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: #000;
+}
+
+.video-wrapper video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+
+    /* em cores + tratamento leve (sem avisos no VSCode) */
+    filter: brightness(1.03) contrast(1.08) saturate(1.10);
+}
+
+/* ========================================= */
+/* 6. CARDS (SERVIÇOS) */
+/* ========================================= */
+.service-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: all .25s ease;
+    overflow: hidden;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,255,255,0.14);
+}
+
+.service-card.active {
+    border-color: rgba(255,255,255,0.16);
+    box-shadow: 0 0 28px rgba(0,0,0,0.35);
+}
+
+/* ========================================= */
+/* 6B. GALERIA - NOSSOS CORTES */
+/* ========================================= */
+.cut-card {
+    border: 1px solid rgba(255,255,255,0.10);
+    background: rgba(255,255,255,0.02);
+    overflow: hidden;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.cut-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+    transition: transform .35s ease, filter .35s ease;
+    filter: brightness(1.02) contrast(1.08) saturate(1.08);
+}
+
+/* ✅ VÍDEOS NOS CORTES (SEM BORDAS PRETAS) */
+.cut-video {
+  width: 100%;
+  height: 280px;
+  object-fit: cover; /* preenche o card (sem bordas pretas) */
+  object-position: center;
+  display: block;
+  background: transparent;
+
+  /* tratamento leve (sem avisos no VSCode) */
+  filter: brightness(1.02) contrast(1.08) saturate(1.08);
+}
+
+.cut-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,255,255,0.18);
+    box-shadow: 0 0 28px rgba(0,0,0,0.35);
+}
+
+.cut-card:hover img {
+    transform: scale(1.06);
+    filter: brightness(1.03) contrast(1.10) saturate(1.10);
+}
+
+.cut-card:hover .cut-video {
+  filter: brightness(1.03) contrast(1.10) saturate(1.10);
+}
+
+.cut-caption {
+    padding: 14px 14px 16px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+}
+
+.cut-title {
+    margin: 0;
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.90);
+    font-size: 0.95rem;
+}
+
+/* ========================================= */
+/* 7. FORM */
+/* ========================================= */
+.form-control,
+.form-select {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.10);
+    color: #fff;
+    border-radius: 0;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: rgba(255,255,255,0.04);
+    border-color: var(--brand-color);
+    box-shadow: 0 0 0 0.15rem rgba(46, 91, 63, 0.15);
+    color: #fff;
+}
+
+.form-floating > label {
+    color: rgba(255,255,255,0.60);
+}
+
+/* ========================================= */
+/* 8. MODAL */
+/* ========================================= */
+.modal-content {
+    background: #0b0b0b;
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 0;
+}
+
+/* ========================================= */
+/* 9. ANIMAÇÕES */
+/* ========================================= */
+.animate-in {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: all .6s ease;
+}
+
+.animate-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========================================= */
+/* 10. RESPONSIVO */
+/* ========================================= */
+@media (max-width: 768px) {
+    .cut-card img { height: 220px; }
+    .cut-video { height: 220px; }
+    .section-padding { padding: 70px 0; }
+    .hero-section { padding-top: 110px; }
+    .text-outline-brand { -webkit-text-stroke: 0; }
+    .video-wrapper { height: 360px; }
+}
+/* LOGO NO TOPO (NAVBAR BRAND) */
+.brand-wrap{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand-logo{
+  height: 34px;     /* ajuste fino */
+  width: auto;
+  display: block;
+}
+
+.brand-text{
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+}
+
+/* Mobile: logo um pouco menor */
+@media (max-width: 768px){
+  .brand-logo{ height: 30px; }
+}
+
+/* SELECT (BOOTSTRAP) - corrigir opções invisíveis */
+.form-select{
+  color: #fff !important;                 /* texto do select fechado */
+  background-color: rgba(255,255,255,0.03) !important;
+}
+
+/* quando abre a lista, as options usam UI do sistema.
+   Forçamos opções com texto escuro em fundo claro (mais compatível) */
+.form-select option{
+  color: #111 !important;
+  background: #fff !important;
+}
+
+/* placeholder (primeira opção "Qual serviço...") um pouco mais suave */
+.form-select option[disabled],
+.form-select option[value=""]{
+  color: #666 !important;
+}
